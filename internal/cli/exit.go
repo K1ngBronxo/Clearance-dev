@@ -62,3 +62,23 @@ func noticeText(stderr io.Writer, code, message string) {
 	}
 	fmt.Fprintf(stderr, "clearance: %s — %s\n", code, message)
 }
+
+// failCorpusLoad is fail() for an error returned while loading the corpus, and
+// it can never return ExitOK.
+//
+// A load error means the corpus was refused and no scan ran, so there is no
+// verdict. The taxonomy classes some of the codes the loader aborts with
+// (E-CORPUS-004, E-CORPUS-008) as WARN or DEGRADE with ExitOK, because the same
+// codes are also raised as per-entry notices that do not stop a run. fail()
+// obeys the taxonomy, which made a refused corpus exit 0 with an empty stdout:
+// a CI gate read that as "no blocker". The floor is applied here, at the one
+// place that knows the error ended the run, instead of reclassifying codes that
+// are legitimately non-fatal elsewhere.
+func failCorpusLoad(stderr io.Writer, err error) int {
+	code := fail(stderr, err)
+	if err != nil && code == cerr.ExitOK {
+		fmt.Fprintf(stderr, "  the corpus was refused, so no scan ran and there is no verdict\n")
+		return cerr.ExitCorpus
+	}
+	return code
+}

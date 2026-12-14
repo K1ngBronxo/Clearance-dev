@@ -334,7 +334,7 @@ func runCheckWith(f checkFlags, stdout, stderr io.Writer, failWeight int) int {
 	}
 	c, err := corpus.LoadInstalled(corpus.LoadOptions{Dir: corpusPath, Today: f.today})
 	if err != nil {
-		return fail(stderr, err)
+		return failCorpusLoad(stderr, err)
 	}
 	corpusVersion, corpusSigned := corpusIdentity(c)
 	for _, n := range c.Notices {

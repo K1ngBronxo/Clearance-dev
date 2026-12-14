@@ -329,7 +329,7 @@ var specs = []Spec{
 	{ECorpus005, "corpus", ClassFatal, ExitCorpus, "Duplicate spdx_id '%s' in the corpus.", "Fix the corpus source"},
 	{ECorpus006, "corpus", ClassFatal, ExitCorpus, "Corpus entry '%s' raised its confidence without a correction record. Refusing to load.", "Add a correction block"},
 	{ECorpus007, "corpus", ClassWarn, ExitOK, "Citation URL is unreachable: '%s'.", "Fix the URL or mark it stale"},
-	{ECorpus008, "corpus", ClassWarn, ExitOK, "Corpus entry '%s' has a future last_verified date. Treating it as LOW confidence.", "Fix the date"},
+	{ECorpus008, "corpus", ClassFatal, ExitCorpus, "Corpus entry '%s' has a last_verified date in the future. Refusing to load the corpus.", "Check the system clock and --today; a runner behind the corpus date is the usual cause. Otherwise fix the date in the corpus entry"},
 	{ECorpus009, "corpus", ClassFatal, ExitCorpus, "Corpus was signed with an unknown key. Refusing to load.", "Re-download from the official release"},
 	{ECorpus010, "corpus", ClassDegrade, ExitOK, "Corpus entry '%s' references an unknown field. Entry skipped.", "Report it; it is a corpus bug"},
 	{ECorpus011, "corpus", ClassWarn, ExitOK, "Corpus entry '%s' was last verified on %s, which is outside its %s-day staleness window. Its clauses are reported one confidence level lower.", "Re-verify the entry against the primary source and update last_verified"},

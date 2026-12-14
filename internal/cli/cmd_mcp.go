@@ -96,7 +96,7 @@ func runMCPServe(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		Provenance: Provenance,
 	})
 	if err != nil {
-		return fail(stderr, err)
+		return failCorpusLoad(stderr, err)
 	}
 
 	if !*quiet {
